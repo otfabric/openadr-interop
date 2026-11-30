@@ -122,6 +122,11 @@ release publishes are those `versions.yaml` calls published, and the
 openadr3-client pin of `elaadnl`. No image, the container contract or the
 fixtures change.
 
+## v0.8.4 (released)
+
+`own/go-openadr` requires go-openadr v0.10.0. The reference adapters, their
+upstream pins, the container contract and the fixtures do not change.
+
 ## Later
 
 - **A client role for `openleadr`**, wrapping the `openleadr-client` crate:
