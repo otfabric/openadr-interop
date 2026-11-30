@@ -31,6 +31,19 @@ The `Upstream` workflow (`.github/workflows/upstream.yml`) runs daily and on dem
 
 ---
 
+## v0.8.4
+
+**Date:** 2026-11-30
+**Previous release:** v0.8.3
+
+### Changed
+
+- `own/go-openadr` requires go-openadr v0.10.0 (was v0.9.0). v0.9.1 makes `Duration.TimeDuration` exact past 2^53 ns. v0.10.0 (engineering policy 1.7) adds an `Authorizer`, decision facts and request reports to the VTN, `Authorize` to the webhook handler and `OnToken` to the token issuer; the own adapter sets none of them, so its VTN, client and webhook listener allow and answer as before. A token its `Validator` accepts after the client went away is now answered 503 with no effect. The `openadr-interop-otfabric` image is published by its own manual workflow from the latest go-openadr release, outside this release.
+
+The images are those of v0.8.3 under the new version: the adapters, the upstream pins (OpenLEADR v0.2.8 and v0.1.4, ElaadNL openadr3-client 2.4.2, cB-Sigma openadr v0.2.1), the base images, the container contract (1.5) and the fixtures do not change.
+
+---
+
 ## v0.8.3
 
 **Date:** 2026-11-15
