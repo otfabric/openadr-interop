@@ -127,6 +127,12 @@ fixtures change.
 `own/go-openadr` requires go-openadr v0.10.0. The reference adapters, their
 upstream pins, the container contract and the fixtures do not change.
 
+## v0.8.5 (released)
+
+The conformance suite's module declares Go 1.26, the organisation's minimum
+(otfabric/engineering policy 1.9). The adapters, their upstream pins, the
+container contract and the fixtures do not change.
+
 ## Later
 
 - **A client role for `openleadr`**, wrapping the `openleadr-client` crate:
