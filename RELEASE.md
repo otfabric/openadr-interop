@@ -31,6 +31,20 @@ The `Upstream` workflow (`.github/workflows/upstream.yml`) runs daily and on dem
 
 ---
 
+## v0.8.5
+
+**Date:** 2026-12-04
+**Previous release:** v0.8.4
+
+### Changed
+
+- **The conformance suite on Go 1.26:** `conformance/go.mod` declares `go 1.26.0` (was `go 1.25.0`), the organisation's minimum since otfabric/engineering policy 1.9. Consumers that build or run the suite of this release with `go-version-file` get Go 1.26. A build no longer carries the Go 1.25 compatibility defaults of `GODEBUG`, so its HTTP client runs with the Go 1.26 defaults: TLS also offers the hybrid key exchanges SecP256r1MLKEM768 and SecP384r1MLKEM1024 (`tlssecpmlkem`). The suite's own tests pass; its scenarios and verdicts do not change.
+- The engineering policy pin moves to otfabric/engineering policy 1.9.
+
+The images are those of v0.8.4 under the new version: the adapters, the upstream pins (OpenLEADR v0.2.8 and v0.1.4, ElaadNL openadr3-client 2.4.2, cB-Sigma openadr v0.2.1), the base images, the container contract (1.5) and the fixtures do not change.
+
+---
+
 ## v0.8.4
 
 **Date:** 2026-11-30
