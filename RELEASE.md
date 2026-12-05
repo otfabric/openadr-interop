@@ -31,6 +31,30 @@ The `Upstream` workflow (`.github/workflows/upstream.yml`) runs daily and on dem
 
 ---
 
+## v0.8.6
+
+**Date:** 2026-12-05
+**Previous release:** v0.8.5
+
+### Security
+
+- `own/go-openadr` requires go-openadr v0.13.0 (was v0.10.0). go-openadr v0.12.0 fixes three advisories in the VTN that the own adapter runs:
+  - [GHSA-2p4m-p7q3-4g39](https://github.com/otfabric/go-openadr/security/advisories/GHSA-2p4m-p7q3-4g39) (medium): one client can stop or delay notifications to every other subscriber.
+  - [GHSA-6m3c-jfhw-4c76](https://github.com/otfabric/go-openadr/security/advisories/GHSA-6m3c-jfhw-4c76) (medium): a store write that takes time holds other clients' writes.
+  - [GHSA-mpr2-823x-gh7w](https://github.com/otfabric/go-openadr/security/advisories/GHSA-mpr2-823x-gh7w) (low): notifications of two writes to one object can reach subscribers in reverse order.
+
+### Changed
+
+- What the own adapter's VTN does differently, from go-openadr's RELEASE.md:
+  - v0.11.0: a write reserves only what it reads and writes, instead of one server-wide lock.
+  - v0.12.0: a write waits for another write of the same object for at most 5 seconds, then is answered 503; at most 16 wait for one object. A write whose store has not answered within 10 seconds is answered 504 and may still take effect. A write is answered before its notifications are sent; they follow in the order of the writes of each object. `Close` is bounded.
+  - v0.13.0: the webhook sender runs 8 workers by default, where it ran 4. The own adapter does not set `Workers`, so it has 8.
+- The `openadr-interop-otfabric` image is published by its own manual workflow from the latest go-openadr release, outside this release.
+
+The images are those of v0.8.5 under the new version: the adapters, the upstream pins (OpenLEADR v0.2.8 and v0.1.4, ElaadNL openadr3-client 2.4.2, cB-Sigma openadr v0.2.1), the base images, the container contract (1.5) and the fixtures do not change.
+
+---
+
 ## v0.8.5
 
 **Date:** 2026-12-04
