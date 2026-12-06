@@ -138,6 +138,11 @@ container contract and the fixtures do not change.
 `own/go-openadr` requires go-openadr v0.13.0. The reference adapters, their
 upstream pins, the container contract and the fixtures do not change.
 
+## v0.8.7 (released)
+
+`own/go-openadr` requires go-openadr v0.14.0. The reference adapters, their
+upstream pins, the container contract and the fixtures do not change.
+
 ## Later
 
 - **A client role for `openleadr`**, wrapping the `openleadr-client` crate:
