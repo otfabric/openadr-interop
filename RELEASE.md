@@ -31,6 +31,22 @@ The `Upstream` workflow (`.github/workflows/upstream.yml`) runs daily and on dem
 
 ---
 
+## v0.8.7
+
+**Date:** 2026-12-06
+**Previous release:** v0.8.6
+
+### Changed
+
+- `own/go-openadr` requires go-openadr v0.14.0 (was v0.13.0). What the own adapter's VTN does differently, from go-openadr's RELEASE.md (v0.14.0):
+  - The token validation of a request is decided within 10 seconds, or the request is answered 503. The adapter's in-process issuer decides long before.
+  - The callbacks of a subscription with webhooks are checked within 10 seconds together. A subscription whose callbacks have not all answered by then is answered 503 and not stored.
+- The `openadr-interop-otfabric` image is published by its own manual workflow from the latest go-openadr release, outside this release.
+
+The images are those of v0.8.6 under the new version: the adapters, the upstream pins (OpenLEADR v0.2.8 and v0.1.4, ElaadNL openadr3-client 2.4.2, cB-Sigma openadr v0.2.1), the base images, the container contract (1.5) and the fixtures do not change.
+
+---
+
 ## v0.8.6
 
 **Date:** 2026-12-05
