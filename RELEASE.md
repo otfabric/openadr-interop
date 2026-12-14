@@ -31,6 +31,28 @@ The `Upstream` workflow (`.github/workflows/upstream.yml`) runs daily and on dem
 
 ---
 
+## v0.8.8
+
+**Date:** 2026-12-14
+**Previous release:** v0.8.7
+
+### Changed
+
+- `own/go-openadr` requires go-openadr v0.16.1 (was v0.14.0). What changes underneath, from go-openadr's RELEASE.md:
+  - v0.15.0 adds a token source for the MQTT broker's login (`mqtt.Broker.Tokens`) and `Token` on the VEN and Business Logic clients. The own adapter uses neither.
+  - v0.16.0 (engineering policy 1.11, OBS-R03) gives security reports a goroutine and a queue of their own, apart from the log entries, and reports `server.Config.OnAuthorization` decisions about notifications after the decision. The own adapter sets no `Metrics` and no `OnAuthorization`, so its VTN, client and webhook listener answer as before.
+  - v0.16.1 changes only go-openadr's interop suite.
+- The `openadr-interop-otfabric` image is published by its own manual workflow from the latest go-openadr release, outside this release.
+
+### Verification
+
+- `go test -race` of `own/go-openadr` passes on go-openadr v0.16.1.
+- `make -f own/go-openadr/Makefile image smoke interop` with go-openadr v0.16.1 against the v0.8.7 references (linux/arm64 containers on macOS): smoke 60 passed, 0 failed; interop 291 passed, 0 failed, 47 skipped (capability not declared).
+
+The images are those of v0.8.7 under the new version: the adapters, the upstream pins (OpenLEADR v0.2.8 and v0.1.4, ElaadNL openadr3-client 2.4.2, cB-Sigma openadr v0.2.1), the base images, the container contract (1.5) and the fixtures do not change.
+
+---
+
 ## v0.8.7
 
 **Date:** 2026-12-06
