@@ -23,8 +23,8 @@ ARG ALPINE_DIGEST=sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b3
 FROM ${BASE_REGISTRY}/rust:1.94-alpine@${RUST_DIGEST} AS build
 
 # The upstream release and its commit. A candidate build overrides both.
-ARG UPSTREAM_VERSION=v0.2.8
-ARG UPSTREAM_SHA=d1523514e522b45b66d1d293ed208afb52e606ad
+ARG UPSTREAM_VERSION=v0.2.9
+ARG UPSTREAM_SHA=fa4edac6ddc47bf0d471ab40cf6e07bf3ae3e29a
 ARG ADAPTER_VERSION=dev
 
 RUN apk add --no-cache git cmake g++ make openssl-dev libgcc

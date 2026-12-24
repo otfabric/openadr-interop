@@ -364,7 +364,7 @@ for server in "${SERVERS[@]}"; do
             --program-id "${program}" --objects EVENT --operations CREATE --listen-ms 30000 >/dev/null
         subscribed=""
         for _ in $(seq 120); do
-            if docker logs "${hook}" 2>&1 >/dev/null | grep -q '"event":"subscribed"'; then subscribed=1; break; fi
+            if grep -q '"event":"subscribed"' < <(docker logs "${hook}" 2>&1 >/dev/null); then subscribed=1; break; fi
             [[ "$(docker inspect -f '{{.State.Running}}' "${hook}" 2>/dev/null)" == "true" ]] || break
             sleep 0.25
         done

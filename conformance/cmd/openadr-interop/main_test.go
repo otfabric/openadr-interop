@@ -7,7 +7,7 @@ import (
 )
 
 func TestLoadKnownReadsTheListedFindings(t *testing.T) {
-	known, err := loadKnown("../../known/openleadr.tsv", "v0.2.8")
+	known, err := loadKnown("../../known/openleadr.tsv", "v0.2.9")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -31,6 +31,23 @@ The `Upstream` workflow (`.github/workflows/upstream.yml`) runs daily and on dem
 
 ---
 
+## v0.8.9
+
+**Date:** 2026-12-24
+**Previous release:** v0.8.8
+
+### Changed
+
+- **`openleadr`**: OpenLEADR v0.2.9, commit `fa4edac6` (was v0.2.8). Conformance is unchanged: 21 of 24 scenarios pass, with the same 3 known findings, and `conformance/known/openleadr.tsv` is of v0.2.9 with its permalinks at the commit of that release. The adapter does not use the reports over MQTT that the release adds.
+- **Base image:** `debian:trixie-slim` at `sha256:faa19aad47c2` (`cbsigma`, `own/go-openadr`).
+- `own/go-openadr` requires go-openadr v0.17.0 (was v0.16.1). From go-openadr's RELEASE.md: each client has a share of the store calls and webhook requests that were given up on and still run. The own adapter's store and HTTP client end with their context, so its answers do not change.
+- The `openadr-interop-otfabric` image is published by its own manual workflow from the latest go-openadr release, outside this release.
+- `scripts/smoke.sh`, `scripts/interop.sh`: three searches of container output no longer depend on when `grep -q` closes the pipe.
+
+The container contract (1.5), the fixtures and the other upstream pins (OpenLEADR v0.1.4, ElaadNL openadr3-client 2.4.2, cB-Sigma openadr v0.2.1) do not change.
+
+---
+
 ## v0.8.8
 
 **Date:** 2026-12-14

@@ -148,6 +148,12 @@ upstream pins, the container contract and the fixtures do not change.
 `own/go-openadr` requires go-openadr v0.16.1. The reference adapters, their
 upstream pins, the container contract and the fixtures do not change.
 
+## v0.8.9 (released)
+
+The `openleadr` adapter moves to OpenLEADR v0.2.9, `own/go-openadr` requires
+go-openadr v0.17.0, and the Debian base image moves to its current digest. The
+container contract and the fixtures do not change.
+
 ## Later
 
 - **A client role for `openleadr`**, wrapping the `openleadr-client` crate:
