@@ -166,7 +166,7 @@ if has_role server; then
     control=$(docker run -d --network "${NETWORK}" --label "openadr-interop.run=${RUN_ID}" -v "${bad}:/bad:ro" "${IMAGE}" server --fixture "/bad/good/${BASE}/fixture.json")
     served=no
     for _ in $(seq 1 300); do
-        if docker logs "${control}" 2>/dev/null | grep -q '"event":"ready"'; then served=yes; break; fi
+        if grep -q '"event":"ready"' < <(docker logs "${control}" 2>/dev/null); then served=yes; break; fi
         [[ "$(docker inspect -f '{{.State.Running}}' "${control}" 2>/dev/null)" == "true" ]] || break
         sleep 0.2
     done
@@ -257,7 +257,7 @@ if has_role server; then
 
     # ---- stdout, and a clean stop ----
     events=$(docker logs "${name}" 2>/dev/null)
-    if grep -v '^{' <<<"${events}" | grep -q .; then fail "server stdout has lines that are not JSON"; else ok "server stdout is JSON Lines only"; fi
+    if grep -q '^[^{]' <<<"${events}"; then fail "server stdout has lines that are not JSON"; else ok "server stdout is JSON Lines only"; fi
     docker stop -t 20 "${name}" >/dev/null
     code=$(docker inspect --format '{{.State.ExitCode}}' "${name}")
     last=$(docker logs "${name}" 2>/dev/null | tail -1)

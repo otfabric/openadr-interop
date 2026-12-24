@@ -8,7 +8,7 @@ is what CI and the release workflow reproduce on linux/amd64 and linux/arm64.
 
 | Adapter | Upstream | Version | Roles | Licence |
 |---------|----------|---------|-------|---------|
-| `openleadr` | [OpenLEADR openleadr-rs](https://github.com/OpenLEADR/openleadr-rs) | v0.2.8, commit `d1523514` | server | Apache-2.0 OR MIT |
+| `openleadr` | [OpenLEADR openleadr-rs](https://github.com/OpenLEADR/openleadr-rs) | v0.2.9, commit `fa4edac6` | server | Apache-2.0 OR MIT |
 | `elaadnl` | [ElaadNL openadr3-client](https://github.com/ElaadNL/openadr3-client) | 2.4.2 (PyPI wheel) | client | Apache-2.0 |
 | `openleadr301` | [OpenLEADR openleadr-rs](https://github.com/OpenLEADR/openleadr-rs) | v0.1.4, commit `92f4ba12`: the last release of OpenADR 3.0, serving 3.0.1 | server | Apache-2.0 OR MIT |
 | `cbsigma` | [cB-Sigma openadr](https://github.com/cB-Sigma/openadr) | v0.2.1, commit `cc2be893` (tags only, no GitHub release) | server and client | Apache-2.0 |
@@ -22,8 +22,8 @@ program → event → report workflow, for every client against every server.
 
 | Client | Server | Result |
 |--------|--------|--------|
-| `elaadnl` 2.4.2 | `openleadr` v0.2.8 | 73 checks pass, 11 skipped on declared capabilities |
-| `cbsigma` v0.2.1 | `openleadr` v0.2.8 | 71 checks pass, 13 skipped |
+| `elaadnl` 2.4.2 | `openleadr` v0.2.9 | 73 checks pass, 11 skipped on declared capabilities |
+| `cbsigma` v0.2.1 | `openleadr` v0.2.9 | 71 checks pass, 13 skipped |
 | `elaadnl` 2.4.2 | `cbsigma` v0.2.1 | 65 checks pass, 19 skipped |
 | `cbsigma` v0.2.1 | `cbsigma` v0.2.1 | 70 checks pass, 16 skipped; the webhook is notified |
 
@@ -66,7 +66,7 @@ server.
 
 | Server | Result |
 |--------|--------|
-| `openleadr` v0.2.8 | 21 of 24 scenarios pass; 3 known findings |
+| `openleadr` v0.2.9 | 21 of 24 scenarios pass; 3 known findings |
 | `cbsigma` v0.2.1 | 24 of 24 scenarios pass |
 
 The suite asserts the OpenADR 3.1.0 OpenAPI document, so it runs against the
@@ -83,14 +83,14 @@ reference and the specification part ways. That is what the findings are.
 
 A finding is not automatically a bug: some are places where the
 specification can be read more than one way. Each says which it is. None of
-those of OpenLEADR v0.2.8 has been reported upstream yet.
+those of OpenLEADR v0.2.9 has been reported upstream yet.
 [conformance/known](../conformance/known) gives the upstream evidence of the
 listed ones. The 403 for an invalid token (AUTH-003), reported upstream by
 others ([#494](https://github.com/OpenLEADR/openleadr-rs/issues/494)), was
 fixed in v0.2.8 ([#498](https://github.com/OpenLEADR/openleadr-rs/pull/498))
 and is no longer a finding of it.
 
-### OpenLEADR v0.2.8
+### OpenLEADR v0.2.9
 
 **ven objects have no `objectType`** (conformance VEN-001 and TARGET-001,
 feature `serverVenObjectType`). Resource objects have `"RESOURCE"`; ven
